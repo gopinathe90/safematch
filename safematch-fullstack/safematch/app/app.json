@@ -1,0 +1,73 @@
+{
+  "expo": {
+    "name": "SafeMatch",
+    "slug": "safematch",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#09080f"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/your-project-id"
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.safematch.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "SafeMatch uses your location to show nearby profiles.",
+        "NSCameraUsageDescription": "SafeMatch needs camera access for photo verification.",
+        "NSPhotoLibraryUsageDescription": "SafeMatch needs photo library access to upload profile photos.",
+        "NSFaceIDUsageDescription": "SafeMatch uses Face ID to secure your account."
+      },
+      "googleServicesFile": "./GoogleService-Info.plist"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#09080f"
+      },
+      "package": "com.safematch.app",
+      "versionCode": 1,
+      "googleServicesFile": "./google-services.json",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE",
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [{ "scheme": "https", "host": "safematch.in", "pathPrefix": "/app" }],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
+    },
+    "plugins": [
+      ["expo-location", { "locationAlwaysAndWhenInUsePermission": "SafeMatch uses your location to show nearby profiles." }],
+      ["expo-notifications", { "icon": "./assets/notification-icon.png", "color": "#f43f72" }],
+      "@react-native-firebase/app",
+      "expo-secure-store"
+    ],
+    "extra": {
+      "API_BASE_URL": "https://api.safematch.in",
+      "RAZORPAY_KEY_ID": "rzp_live_your_key_id",
+      "eas": { "projectId": "your-eas-project-id" }
+    }
+  }
+}
